@@ -1,0 +1,48 @@
+﻿project_name: multi-cam-candy-inspection
+
+data:
+  raw_dir: data/raw
+  annotations_dir: data/annotations
+
+sync:
+  method: timestamp
+  tolerance_ms: 20
+
+detector:
+  backend: yolo
+  conf_threshold: 0.25
+  iou_threshold: 0.45
+
+embedder:
+  model: simple-cnn
+  embedding_dim: 128
+
+tracker:
+  algorithm: kalman-sort
+  max_age: 30
+  min_hits: 3
+  iou_threshold: 0.3
+
+calibration:
+  pattern: chessboard
+  pattern_size: [9, 6]
+  square_size_mm: 24.0
+
+geometry:
+  triangulation_method: DLT
+
+association:
+  method: reid-geometry
+  distance_threshold: 0.7
+
+classifier:
+  model: rf
+  n_estimators: 200
+
+io:
+  export_csv: outputs/tracks.csv
+
+viz:
+  enabled: true
+  show_ids: true
+  save_debug: outputs/debug
